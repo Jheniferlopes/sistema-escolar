@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cardapio-iracema
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/merenda.db
+    disk:
+      name: cardapio-iracema-dados
+      mountPath: /var/data
+      sizeGB: 1
